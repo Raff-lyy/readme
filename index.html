@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18th Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#fff;
+color:#111;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* BLUR */
+.blur{
+filter:blur(8px);
+pointer-events:none;
+transition:0.6s;
+}
+
+/* HERO */
+.hero{
+width:100%;
+aspect-ratio:16/9;
+position:relative;
+overflow:hidden;
+background:#000;
+}
+
+.hero img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* STICKER ICON */
+.sticker{
+position:absolute;
+font-size:22px;
+background:rgba(255,255,255,0.9);
+padding:6px 10px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+
+.sticker:hover{
+transform:scale(1.1);
+}
+
+.sticker.heart{top:15px; left:15px;}
+.sticker.sparkle{top:15px; right:15px;}
+.sticker.star{bottom:15px; right:20px;}
+
+.hero-content{
+position:absolute;
+left:40px;
+bottom:40px;
+color:white;
+z-index:2;
+}
+
+.hero-content h1{
+font-family:'Playfair Display',serif;
+font-size:42px;
+line-height:1;
+}
+
+.hero-content p{
+margin-top:10px;
+font-size:14px;
+}
+
+.hero-number{
+position:absolute;
+right:40px;
+top:30px;
+font-size:100px;
+font-family:'Playfair Display',serif;
+color:white;
+opacity:0.2;
+}
+
+/* BURST FULL SCREEN */
+.burst{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+animation:explode 1.5s ease-out forwards;
+z-index:1000;
+}
+
+@keyframes explode{
+0%{transform:scale(0.5);opacity:0;}
+30%{opacity:1;}
+100%{
+transform:translate(var(--x),var(--y)) rotate(360deg);
+opacity:0;
+}
+}
+
+/* CONTAINER */
+.container{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:30px;
+margin-bottom:20px;
+}
+
+.text-block{
+font-size:14px;
+max-width:700px;
+}
+
+/* PHOTO */
+.photo-section{
+padding:60px 20px;
+}
+
+.section-title.center{text-align:center;}
+
+.photo-scroll{
+display:flex;
+gap:15px;
+overflow-x:auto;
+scroll-snap-type:x mandatory;
+padding-bottom:10px;
+}
+
+.photo-scroll::-webkit-scrollbar{display:none;}
+
+.photo-scroll img{
+flex:0 0 80%;
+max-width:300px;
+border-radius:14px;
+scroll-snap-align:center;
+object-fit:cover;
+transition:0.4s;
+}
+
+.photo-scroll img:hover{
+transform:scale(1.05);
+}
+
+/* SPLIT */
+.split{
+display:flex;
+gap:40px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.split img{
+flex:1;
+width:100%;
+border-radius:12px;
+object-fit:cover;
+}
+
+.split-text{
+flex:1;
+min-width:280px;
+}
+
+.split-text h3{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-bottom:15px;
+}
+
+/* LAST */
+.last{
+margin-top:80px;
+width:100%;
+aspect-ratio:16/9;
+position:relative;
+overflow:hidden;
+}
+
+.last img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.last-overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:white;
+text-align:center;
+}
+
+.last-overlay h2{
+font-family:'Playfair Display',serif;
+font-size:26px; /* Dikecilkan */
+}
+
+.last-overlay p{
+font-size:14px; /* Dikecilkan */
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.5);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.popup-box{
+background:#fff;
+padding:40px;
+border-radius:20px;
+text-align:center;
+animation:scaleUp 0.4s ease;
+}
+
+.popup-box button{
+margin-top:20px;
+padding:8px 20px;
+border:none;
+background:#111;
+color:#fff;
+border-radius:20px;
+cursor:pointer;
+}
+
+@keyframes scaleUp{
+from{transform:scale(0.7);}
+to{transform:scale(1);}
+}
+
+@media(max-width:768px){
+.hero-content{left:20px;bottom:20px;}
+.hero-content h1{font-size:28px;}
+.hero-number{font-size:60px;right:20px;}
+.split{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic">
+<source src="assets/musik.mp3" type="audio/mp3">
+</audio>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>Happy 16th 🎉</h2>
+<p>Siap masuk ke dunia baru? 🤍</p>
+<button onclick="startPage()">Masuk</button>
+</div>
+</div>
+
+<div id="mainContent" class="blur">
+
+<section class="hero">
+<img src="assets/hero.jpeg">
+<div class="hero-overlay"></div>
+
+<div class="sticker heart" onclick="burstEffect()">🤍</div>
+
+
+<div class="hero-content">
+<h1>HAPPY<br>BIRTHDAY!</h1>
+<p>Febuary 21, 2026</p>
+</div>
+
+<div class="hero-number">16th</div>
+</section>
+
+<div class="container">
+<h2 class="section-title">The first on my mind</h2>
+<p class="text-block">
+Happy always ya 🤍  
+Semoga makin dewasa, makin kuat, dan semua impian kamu jadi nyata.
+</p>
+</div>
+
+<section class="photo-section">
+<h2 class="section-title center">Moments 🤍</h2>
+<div class="photo-scroll">
+<img src="assets/foto1.jpeg">
+<img src="assets/foto2.jpeg">
+<img src="assets/foto3.jpeg">
+<img src="assets/foto4.jpeg">
+<img src="assets/foto5.jpeg">
+<img src="assets/foto6.jpeg">
+</div>
+</section>
+
+<div class="container split">
+<img src="assets/foto5.jpeg">
+<div class="split-text">
+<h3>16th to bestfriend</h3>
+<p>
+HAHHAHAHAH YESS ALWAYSS UU!! <br>
+<br>
+YAP kamu masih jadi orang yang selalu muncul dipikiran aku selama 2 tahun lebih!!! MAKASIH YAAA UDH ADA BUAAT KUUU JUGAA DAN SELALU SUPPORT AKU. <br>
+<br>  aku g akan bosan ngasih tau nya kalau aku bener bener beruntung berteman sama kamu, kamu setia nemenin aku apapun keadaannya dan selalu ngertiin kondisi aku, kalau aku temenan ama cewe lain mungkin aku bakal g sanggup. karna kamu anak nya baik baik, malah suka khawatir kamu dia apa apain sama aku hehehee.
+<br>
+<br>
+maaafyaa aku selalu bikin kamu kecewa dan overthingking semoga diumur 16 tahun ini kamu makin bahagia yaaa sama aku, dan semoga hubungan kita Sebagai teman menjadi bestfriend terbaik berlanjut sampai kuliah dan seterusnya:P
+</p>
+</div>
+</div>
+
+<section class="last">
+<img src="assets/foto8.jpeg">
+<div class="last-overlay">
+<h2>Happy Birthday!!</h2>
+<p>Anggraini 🤍</p>
+</div>
+</section>
+
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function startPage(){
+document.getElementById("popup").style.display="none";
+document.getElementById("mainContent").classList.remove("blur");
+music.volume = 0;
+music.play();
+fadeInMusic();
+}
+
+function fadeInMusic(){
+let vol = 0;
+let fade = setInterval(()=>{
+if(vol < 1){
+vol += 0.05;
+music.volume = vol;
+}else{
+clearInterval(fade);
+}
+},100);
+}
+
+music.addEventListener("timeupdate", ()=>{
+if(music.duration - music.currentTime < 3){
+fadeOutMusic();
+}
+});
+
+function fadeOutMusic(){
+let fade = setInterval(()=>{
+if(music.volume > 0.05){
+music.volume -= 0.05;
+}else{
+music.volume = 0;
+music.pause();
+clearInterval(fade);
+}
+},100);
+}
+
+function burstEffect(){
+const emojis = ["🤍","✨","💖","🎉","⭐","🌸","💫"];
+for(let i=0;i<40;i++){
+let span = document.createElement("span");
+span.className="burst";
+span.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+span.style.left = window.innerWidth/2 + "px";
+span.style.top = window.innerHeight/2 + "px";
+
+let x = (Math.random()*window.innerWidth) - window.innerWidth/2;
+let y = (Math.random()*window.innerHeight) - window.innerHeight/2;
+
+span.style.setProperty('--x', x + "px");
+span.style.setProperty('--y', y + "px");
+
+document.body.appendChild(span);
+setTimeout(()=>span.remove(),1500);
+}
+}
+</script>
+
+</body>
+</html>
